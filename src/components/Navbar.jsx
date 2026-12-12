@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Phone, Search } from 'lucide-react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Phone } from 'lucide-react';
 import { companyInfo } from '../data/company';
 import logoImg from '../assets/images/sristar-silver-logo.png';
 import './Navbar.css';
@@ -9,7 +9,6 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/what-we-buy', label: 'What We Buy' },
-  { to: '/silver-rate', label: "Today's Rate" },
   { to: '/why-choose-us', label: 'Why Choose Us' },
   { to: '/branches', label: 'Branches' },
   { to: '/contact', label: 'Contact' },
@@ -17,31 +16,12 @@ const navLinks = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchTerm, setSearchTerm] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
     setMenuOpen(false);
-    setSearchOpen(false);
   }, [pathname]);
-
-  const handleSearch = (event) => {
-    event.preventDefault();
-    const query = searchTerm.trim().toLowerCase();
-    if (!query) { setSearchOpen(false); return; }
-    const destination = navLinks.find((item) => item.label.toLowerCase().includes(query));
-    if (destination) navigate(destination.to);
-    else if (/rate|price|value|today/.test(query)) navigate('/silver-rate');
-    else if (/process|test|steps/.test(query)) navigate('/process');
-    else if (/branch|location|address/.test(query)) navigate('/branches');
-    else if (/contact|call|whatsapp/.test(query)) navigate('/contact');
-    else if (query) navigate('/what-we-buy');
-    setSearchTerm('');
-    setSearchOpen(false);
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -50,7 +30,7 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <div className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <Link to="/" className="navbar__brand" aria-label="SriStar Silver Home">
           <img className="navbar__logo" src={logoImg} alt="" />
@@ -73,9 +53,6 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <button type="button" className="navbar__search-btn" aria-label="Open site search" aria-expanded={searchOpen} onClick={() => setSearchOpen((open) => !open)}>
-            <Search size={21} />
-          </button>
           <button
             type="button"
             className="navbar__toggle"
@@ -87,14 +64,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
-      {searchOpen && (
-        <form className="navbar__search-popover" role="search" onSubmit={handleSearch}>
-          <label className="sr-only" htmlFor="site-search">Search SriStar Silver</label>
-          <input id="site-search" type="search" autoFocus value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} placeholder="Search pages…" />
-          <button type="submit" aria-label="Search"><Search size={18} /></button>
-        </form>
-      )}
 
       {menuOpen && (
         <div className="navbar__mobile">
@@ -130,6 +99,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </div>
   );
 }

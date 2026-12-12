@@ -51,7 +51,6 @@ export default function HeroSection() {
           />
         </div>
       </div>
-      <div className="reference-hero__dots" aria-hidden="true"><span className="active" /><span /><span /></div>
     </section>
   );
 }

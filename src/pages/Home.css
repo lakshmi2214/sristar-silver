@@ -198,30 +198,6 @@
   transition: transform 0.35s ease;
 }
 
-.reference-hero__dots {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transform: translateX(-50%);
-}
-
-.reference-hero__dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.38);
-}
-
-.reference-hero__dots span.active {
-  width: 24px;
-  height: 7px;
-  background: #e5c358;
-}
-
 /* 2. Trust Cards Section */
 .reference-trust {
   padding: 52px 0;
