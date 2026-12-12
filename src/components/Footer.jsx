@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
-import { companyInfo } from '../data/company';
+import { siteConfig } from '../services/api';
 import logoImg from '../assets/images/sristar-silver-logo.png';
 import './Footer.css';
 
@@ -41,7 +41,7 @@ export default function Footer() {
 
           <p className="footer-simple__contact-line">
             <strong>Contact:</strong>{' '}
-            <a href={companyInfo.phoneHref}>6366333444</a>
+            <a href={siteConfig.phoneHref}>6366333444</a>
           </p>
         </div>
 
@@ -86,7 +86,7 @@ export default function Footer() {
 
         <div className="footer-simple__map">
           <a
-            href={companyInfo.headOffice.mapUrl}
+            href={siteConfig.headOfficeMapUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="footer-simple__map-btn"
@@ -104,7 +104,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-simple__bottom">
-        © {new Date().getFullYear()} {companyInfo.brandName}. All rights reserved.
+        © {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.
       </div>
     </footer>
   );

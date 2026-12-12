@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone } from 'lucide-react';
-import { companyInfo } from '../data/company';
+import { siteConfig } from '../services/api';
 import logoImg from '../assets/images/sristar-silver-logo.png';
 import './Navbar.css';
 
@@ -83,12 +83,12 @@ export default function Navbar() {
               ))}
             </nav>
             <div className="navbar__mobile-cta">
-              <a href={companyInfo.phoneHref} className="btn btn--dark">
+              <a href={siteConfig.phoneHref} className="btn btn--dark">
                 <Phone size={16} aria-hidden="true" />
-                <span>Call {companyInfo.phoneDisplay}</span>
+                <span>Call {siteConfig.phoneDisplay}</span>
               </a>
               <a
-                href={companyInfo.whatsappHref}
+                href={siteConfig.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn--whatsapp"

@@ -1,11 +1,11 @@
-import { companyInfo } from '../data/company';
+import { siteConfig } from '../services/api';
 import './WhatsAppButton.css';
 
 export default function WhatsAppButton() {
   return (
     <div className="floating-actions" aria-label="Quick Contact Actions">
       <a
-        href={companyInfo.whatsappHref}
+        href={siteConfig.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         className="floating-actions__btn floating-actions__btn--whatsapp"
