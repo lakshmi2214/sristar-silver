@@ -1,0 +1,58 @@
+:root {
+  /* Core Palette: Bright white, platinum and silver */
+  --bg-obsidian: #596575;
+  --bg-charcoal: #748091;
+  --bg-graphite: #9aa4b2;
+  --bg-slate: #c3cad3;
+  --bg-platinum: #f1f3f6;
+  --bg-platinum-deep: #e4e8ed;
+  --bg-alabaster: #fafbfd;
+  --bg-white: #ffffff;
+
+  /* Text Hierarchy */
+  --text-light: #f8fafc;
+  --text-silver: #e9edf2;
+  --text-muted-light: #cbd2dc;
+  --text-dark: #303741;
+  --text-body: #59616c;
+  --text-muted: #7e8793;
+
+  /* Signature Metallic Silver Gradients & Borders */
+  --silver-foil: linear-gradient(135deg, #ffffff 0%, #eff1f4 35%, #c7cdd5 70%, #fafbfc 100%);
+  --silver-foil-rich: linear-gradient(135deg, #f7f8fa 0%, #d9dee4 48%, #aab3be 100%);
+  --silver-sterling: linear-gradient(135deg, #748091 0%, #929eaa 52%, #596575 100%);
+  --silver-pewter-bar: linear-gradient(90deg, #697482 0%, #9aa4b2 50%, #697482 100%);
+  --silver-accent: #aeb7c2;
+  --silver-accent-dark: #707b88;
+  --silver-border: rgba(138, 148, 162, 0.3);
+  --silver-border-strong: rgba(112, 123, 136, 0.42);
+  --light-border: rgba(78, 88, 102, 0.12);
+
+  /* Semantic Accents */
+  --whatsapp-green: #1fa855;
+  --whatsapp-green-dark: #168742;
+  --positive-emerald: #059669;
+  --demo-slate: #707b88;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Layout & Radii */
+  --container-max: 1240px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 16px rgba(45, 55, 72, 0.08);
+  --shadow-md: 0 14px 36px rgba(45, 55, 72, 0.12);
+  --shadow-lg: 0 22px 52px rgba(45, 55, 72, 0.16);
+  --shadow-dark: 0 20px 50px rgba(38, 46, 60, 0.28);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 300ms var(--ease-out);
+}

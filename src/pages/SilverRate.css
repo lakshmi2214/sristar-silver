@@ -1,0 +1,135 @@
+.rate-tables-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.rate-table-card,
+.trend-card {
+  padding: 28px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--light-border);
+  background: var(--bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.rate-table-card__head {
+  margin-bottom: 20px;
+}
+
+.rate-table-card__head h2,
+.trend-card__head h2 {
+  font-size: 1.65rem;
+  margin-top: 8px;
+}
+
+.rate-table-card__head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.rate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.rate-table th {
+  text-align: left;
+  padding: 12px 14px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-alabaster);
+  border-bottom: 1px solid var(--light-border);
+}
+
+.rate-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--light-border);
+  color: var(--text-body);
+}
+
+.rate-table tbody tr:hover {
+  background: #fafafa;
+}
+
+.trend-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.trend-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 210px;
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-obsidian);
+  margin-bottom: 18px;
+}
+
+.trend-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.trend-bar-val {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-silver);
+}
+
+.trend-bar-track {
+  width: 100%;
+  max-width: 26px;
+  flex-grow: 1;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.trend-bar-fill {
+  width: 100%;
+  background: var(--silver-foil);
+  border-radius: 6px 6px 0 0;
+  transition: height 0.4s var(--ease-out);
+}
+
+.trend-bar-day {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.trend-card__note {
+  font-size: 0.86rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 980px) {
+  .rate-tables-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,117 @@
+.branch-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+  border: 1px solid var(--silver-border-strong);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.branch-card__image {
+  width: calc(100% + 52px);
+  height: 178px;
+  margin: -26px -26px 0;
+  object-fit: cover;
+  background: var(--bg-platinum-deep);
+}
+
+.branch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--bg-obsidian);
+}
+
+.branch-card--hq {
+  border-color: var(--bg-obsidian);
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+}
+
+.branch-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.branch-card__state {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.branch-card__city {
+  font-size: 1.55rem;
+  color: var(--text-dark);
+}
+
+.branch-card__area {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-body);
+  margin-top: 2px;
+}
+
+.branch-card__hq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.branch-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.branch-card__info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.branch-card__info svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--text-dark);
+}
+
+.branch-card__info a {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.branch-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--light-border);
+}
+
+@media (max-width: 480px) {
+  .branch-card__actions {
+    grid-template-columns: 1fr;
+  }
+}
