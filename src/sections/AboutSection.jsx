@@ -46,10 +46,6 @@ export default function AboutSection() {
               </li>
             ))}
           </ul>
-          <Link className="reference-about__cta" to="/about">
-            <span>More about SriStar Silver</span>
-            <ArrowRight size={16} />
-          </Link>
         </div>
       </div>
     </section>

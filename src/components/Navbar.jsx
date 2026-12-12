@@ -9,7 +9,6 @@ const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
   { to: '/what-we-buy', label: 'What We Buy' },
-  { to: '/process', label: 'Our Process' },
   { to: '/silver-rate', label: "Today's Rate" },
   { to: '/why-choose-us', label: 'Why Choose Us' },
   { to: '/branches', label: 'Branches' },

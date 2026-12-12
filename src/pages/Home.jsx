@@ -4,6 +4,7 @@ import AboutSection from '../sections/AboutSection';
 import ProductsSection from '../sections/ProductsSection';
 import RateBannerSection from '../sections/RateBannerSection';
 import BranchesSection from '../sections/BranchesSection';
+import OnLoadPopup from '../components/OnLoadPopup';
 import './Home.css';
 
 export default function Home() {
@@ -15,6 +16,7 @@ export default function Home() {
       <ProductsSection />
       <RateBannerSection />
       <BranchesSection />
+      <OnLoadPopup />
     </div>
   );
 }

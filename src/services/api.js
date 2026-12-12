@@ -1,29 +1,18 @@
 import { companyInfo } from '../data/company';
-import { branchesData, branchStates } from '../data/branches';
-import { silverRates } from '../data/silverRates';
-import { testimonials } from '../data/testimonials';
 
 export function getCompanyInfo() {
   return companyInfo;
 }
 
-export function getBranches(state = 'All') {
-  if (!state || state === 'All') return branchesData;
-  return branchesData.filter((branch) => branch.state === state);
-}
-
-export function getBranchStates() {
-  return branchStates;
-}
-
-export function getSilverRates() {
-  return silverRates;
-}
-
-export function getTestimonials() {
-  return testimonials;
-}
-
 export async function submitEnquiry(payload) {
-  return { ok: true, submittedAt: new Date().toISOString(), payload };
+  const backendHost = import.meta.env.VITE_BACKEND_HOST || '';
+  const response = await fetch(`${backendHost}/purity/v1/leads/contactus/submit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    throw new Error('Enquiry submission failed');
+  }
+  return response.json().catch(() => ({ ok: true }));
 }

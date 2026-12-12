@@ -73,7 +73,6 @@ export default function ProductsSection() {
               <div className="reference-service__body">
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
-                <Link to="/what-we-buy">Learn more <ArrowRight size={15} /></Link>
               </div>
             </article>
           ))}
