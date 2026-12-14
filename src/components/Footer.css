@@ -29,7 +29,6 @@
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: contain;
-  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
 }
 
 .footer-logo-text {
@@ -69,7 +68,7 @@
 }
 
 .footer-phone {
-  margin: 0;
+  margin: 0 0 4px;
   color: #131c2b;
   font-size: 14.5px;
 }
@@ -81,6 +80,12 @@
 
 .footer-phone a:hover {
   color: #967014;
+}
+
+.footer-hours {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 13.5px;
 }
 
 .footer-grid h3 {
@@ -103,12 +108,11 @@
   color: #334155;
   font-size: 14.5px;
   font-weight: 500;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
   color: #967014;
-  transform: translateX(3px);
 }
 
 .footer-socials {
@@ -122,16 +126,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 11px;
 }
 
 .social-list a {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid #d5dde8;
   color: #1a2436;
   transition: all 0.2s ease;
@@ -141,17 +145,15 @@
   background: #f2c14e;
   border-color: #d4af37;
   color: #131c2b;
-  transform: translateY(-2px);
 }
 
 .footer-map {
   position: relative;
-  height: 215px;
+  height: 225px;
   border-radius: 10px;
   overflow: hidden;
   background: #ffffff;
   border: 1.5px solid #cfd8e4;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
 }
 
 .footer-map iframe {
@@ -177,18 +179,16 @@
   color: #1a73e8;
   font-size: 12.5px;
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .map-btn:hover {
   background: #f8fafc;
-  transform: translateY(-1px);
 }
 
 .footer-bottom {
   padding: 13px 24px;
   border-top: 1px solid #e4c778;
-  background: linear-gradient(90deg, #f8e9be 0%, #f3cf6e 50%, #f8e9be 100%);
+  background: #f5db94;
   color: #2c2410;
   text-align: center;
   font-size: 13px;
@@ -223,6 +223,7 @@
 
   .social-list {
     flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .footer-map {

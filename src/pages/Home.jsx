@@ -19,10 +19,6 @@ export default function Home() {
         <div className="hero-arc">
           <svg viewBox="0 0 260 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="heroArcMesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,0.045)" strokeWidth="1.2" />
-                <line x1="0" y1="0" x2="12" y2="0" stroke="rgba(0,0,0,0.28)" strokeWidth="1" />
-              </pattern>
               <linearGradient id="heroGoldArc" x1="25%" y1="0%" x2="75%" y2="100%">
                 <stop offset="0%" stopColor="#d8b45a" stopOpacity="0.95" />
                 <stop offset="30%" stopColor="#f5df96" stopOpacity="1" />
@@ -31,7 +27,6 @@ export default function Home() {
               </linearGradient>
             </defs>
             <path d="M 0,0 L 222,0 Q 28,245 232,500 L 0,500 Z" fill="rgba(4, 7, 13, 0.78)" />
-            <path d="M 0,0 L 222,0 Q 28,245 232,500 L 0,500 Z" fill="url(#heroArcMesh)" />
             <path d="M 222,0 Q 24,245 232,500 Q 34,245 230,0 Z" fill="url(#heroGoldArc)" />
           </svg>
         </div>
@@ -39,10 +34,10 @@ export default function Home() {
         <div className="hero-grid">
           <div className="hero-left">
             <h1>
-              <span>South India’s No. 1</span>
-              <strong>Silver Buyer</strong>
+              <span>Trusted Silver Buyers</span>
+              <strong>Across South India</strong>
             </h1>
-            <p>Fair Price. Honest Evaluation. Instant Payment.</p>
+            <p>Live XRF Purity Testing. Certified Weighing. Instant Payment.</p>
             <div className="hero-btns">
               <Link to="/silver-rate" className="hero-btn btn-gold">
                 <span>Check Today’s Silver Rate</span>
@@ -56,8 +51,7 @@ export default function Home() {
 
           <div className="hero-right">
             <div className="coin-box">
-              <img className="hero-coin" src={logoImg} alt="SriStar Silver gold coin" />
-              <div className="coin-glow" />
+              <img className="hero-coin" src={logoImg} alt="SriStar Silver emblem" />
             </div>
             <img
               className="hero-bowl"
@@ -83,7 +77,7 @@ export default function Home() {
               </svg>
             </span>
             <h2>Transparent Pricing</h2>
-            <p>Fair market prices based on daily silver rates</p>
+            <p>Fair market valuation linked directly to daily online silver rates</p>
           </article>
 
           <article className="trust-box">
@@ -95,8 +89,8 @@ export default function Home() {
                 />
               </svg>
             </span>
-            <h2>Certified Weighing</h2>
-            <p>Accurate digital weighing with certified equipment</p>
+            <h2>Live XRF Purity Testing</h2>
+            <p>Non-destructive silver testing conducted right in front of you</p>
           </article>
 
           <article className="trust-box">
@@ -111,7 +105,7 @@ export default function Home() {
                   fontSize="19"
                   fontWeight="800"
                 >
-                  $
+                  ₹
                 </text>
                 <path
                   d="M8 29.5C8 28.4 8.9 27.5 10 27.5H13V37.5H10C8.9 37.5 8 36.6 8 35.5V29.5ZM15 27.5H19.8C21.1 27.5 22.3 27.9 23.4 28.7L24.8 29.7H29.4C30.5 29.7 31.4 30.6 31.4 31.7C31.4 32.8 30.5 33.7 29.4 33.7H23.2C22.6 33.7 22.2 34.1 22.2 34.6C22.2 35.1 22.6 35.5 23.1 35.5H27.2L36.8 31.1C37.9 30.6 39.2 31.1 39.7 32.2C40.2 33.3 39.7 34.6 38.6 35.1L27.4 40.2C26.1 40.8 24.6 41 23.2 40.7L15 39.1V27.5Z"
@@ -119,8 +113,8 @@ export default function Home() {
                 />
               </svg>
             </span>
-            <h2>Instant Payment</h2>
-            <p>Immediate cash or bank transfer options</p>
+            <h2>Instant Payout</h2>
+            <p>Immediate settlement via cash, UPI, NEFT, or IMPS bank transfer</p>
           </article>
         </div>
       </section>
@@ -130,12 +124,8 @@ export default function Home() {
           <div className="about-left">
             <div className="about-photo">
               <img
-                src="https://www.sristarsilver.com/assets/Sristar%20Silver%20Shop%20Image.png"
-                onError={(e) => {
-                  e.currentTarget.onerror = null;
-                  e.currentTarget.src = aboutShowroomImg;
-                }}
-                alt="SriStar Silver shop"
+                src={aboutShowroomImg}
+                alt="SriStar Silver Malleshwaram Showroom"
                 loading="lazy"
               />
               <div className="iso-badge">
@@ -143,8 +133,8 @@ export default function Home() {
                   <ShieldCheck size={18} />
                 </span>
                 <div>
-                  <strong>ISO-Certified Precious Metals Enterprise</strong>
-                  <span>Est. 2019 · Live XRF Transparency</span>
+                  <strong>SriStar Silver · Malleshwaram HQ</strong>
+                  <span>14 Branches · Karnataka, TN, AP & Telangana</span>
                 </div>
               </div>
             </div>
@@ -154,8 +144,9 @@ export default function Home() {
             <span className="eyebrow">About SriStar Silver</span>
             <h2 className="main-heading">Your silver deserves care, clarity, and a fair value.</h2>
             <p className="lead-text">
-              We understand the cultural and family value silver holds. Our team combines respectful
-              service with modern XRF testing and clear, market-linked pricing.
+              Part of the SriStar group headquartered in Malleshwaram, Bengaluru, we specialize in
+              transparent evaluation and instant purchase of household, ancestral, and investment
+              silver across 14 South Indian branches.
             </p>
             <ul className="check-list">
               <li>
@@ -163,8 +154,8 @@ export default function Home() {
                   <BadgeCheck size={18} />
                 </span>
                 <span>
-                  <strong>Integrity in Evaluation</strong>
-                  Non-destructive XRF purity analysis and precision weighing conducted live in front of you.
+                  <strong>In-Front XRF Evaluation</strong>
+                  Every item is tested on an XRF spectrometer without melting or damaging your silver.
                 </span>
               </li>
               <li>
@@ -172,8 +163,8 @@ export default function Home() {
                   <BadgeCheck size={18} />
                 </span>
                 <span>
-                  <strong>Cultural Respect</strong>
-                  Thoughtful handling of ancestral heirlooms, temple articles, and family pooja silverware.
+                  <strong>No Melting Loss Deductions</strong>
+                  Verified weight on calibrated digital scales and clear, item-wise purity receipts.
                 </span>
               </li>
               <li>
@@ -181,8 +172,8 @@ export default function Home() {
                   <BadgeCheck size={18} />
                 </span>
                 <span>
-                  <strong>Long-Term Trust</strong>
-                  Clear documentation, zero hidden deductions, and straightforward online-rate pricing.
+                  <strong>Direct Walk-In & Release Support</strong>
+                  Visit Monday to Saturday, 9:30 AM – 7:00 PM, or call +91 6366 333 444 for assistance.
                 </span>
               </li>
             </ul>
@@ -191,35 +182,14 @@ export default function Home() {
       </section>
 
       <section className="buy-sec" id="what-we-buy">
-        <div className="buy-curves">
-          <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="buyGoldRibbonL" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#d4af37" stopOpacity="0.65" />
-                <stop offset="65%" stopColor="#ebd38a" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#ebd38a" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="buyGoldRibbonR" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#ebd38a" stopOpacity="0" />
-                <stop offset="45%" stopColor="#ebd38a" stopOpacity="0.3" />
-                <stop offset="100%" stopColor="#d4af37" stopOpacity="0.55" />
-              </linearGradient>
-            </defs>
-            <path d="M-20,175 Q95,35 390,10 Q135,55 -20,210 Z" fill="url(#buyGoldRibbonL)" />
-            <path d="M-20,120 Q120,15 440,0" fill="none" stroke="rgba(212,175,55,0.28)" strokeWidth="1.5" />
-            <path d="M1040,0 Q1310,20 1460,165 Q1345,55 1015,8 Z" fill="url(#buyGoldRibbonR)" />
-            <path d="M990,0 Q1295,12 1460,125" fill="none" stroke="rgba(212,175,55,0.24)" strokeWidth="1.5" />
-          </svg>
-        </div>
-
         <div className="container buy-inner">
           <div className="sec-head">
             <span className="sec-tag">What we buy</span>
             <h2>We buy all kinds of silver</h2>
             <p>
-              From heirloom jewellery to broken silver, every item is tested and valued transparently.
+              From heirloom jewellery and pooja items to bullion and scrap silver, every piece is
+              tested and valued transparently.
             </p>
-            <span className="heading-line" />
           </div>
 
           <div className="buy-grid">
@@ -229,7 +199,7 @@ export default function Home() {
               </div>
               <div className="buy-info">
                 <h3>Silver Jewellery</h3>
-                <p>We buy old, modern, and heirloom silver ornaments.</p>
+                <p>Old, modern, and heirloom silver ornaments, anklets, and waistbelts.</p>
               </div>
             </article>
 
@@ -239,7 +209,7 @@ export default function Home() {
               </div>
               <div className="buy-info">
                 <h3>Silver Coins & Bars</h3>
-                <p>Instant market-linked payouts for investment-grade bullion.</p>
+                <p>Instant market-linked payouts for 999 fine silver coins and bullion bars.</p>
               </div>
             </article>
 
@@ -249,7 +219,7 @@ export default function Home() {
               </div>
               <div className="buy-info">
                 <h3>Silver Utensils</h3>
-                <p>Respectful evaluation for household silver dinnerware.</p>
+                <p>Pooja articles, thalis, lamps, tumblers, and household silverware.</p>
               </div>
             </article>
 
@@ -259,7 +229,7 @@ export default function Home() {
               </div>
               <div className="buy-info">
                 <h3>Scrap Silver</h3>
-                <p>Even broken pieces retain full intrinsic value.</p>
+                <p>Broken, tarnished, or mismatched silver pieces valued on pure silver weight.</p>
               </div>
             </article>
           </div>
@@ -272,68 +242,16 @@ export default function Home() {
             <img src={rateBannerSilverImg} alt="" loading="lazy" />
           </div>
 
-          <svg className="rate-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bannerArcGold" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#d9b355" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#f2dc94" stopOpacity="0.95" />
-                <stop offset="85%" stopColor="#c79a35" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="#c79a35" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="leafGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#f4de94" />
-                <stop offset="55%" stopColor="#cfa341" />
-                <stop offset="100%" stopColor="#9c711c" />
-              </linearGradient>
-            </defs>
-
-            <path d="M 945,0 Q 755,165 670,420 L 678,420 Q 765,168 956,0 Z" fill="url(#bannerArcGold)" />
-
-            <g opacity="0.9">
-              <path d="M -10,125 Q 75,78 195,12" fill="none" stroke="url(#leafGold)" strokeWidth="2.4" />
-              <path d="M 38,98 C 32,68 58,46 82,62 C 68,85 52,95 38,98 Z" fill="url(#leafGold)" />
-              <path d="M 88,71 C 84,38 112,18 134,34 C 120,58 104,68 88,71 Z" fill="url(#leafGold)" />
-              <path d="M 136,44 C 134,16 158,2 178,16 C 164,34 150,42 136,44 Z" fill="url(#leafGold)" />
-              <path d="M 65,84 C 88,92 104,114 82,126 C 68,112 64,98 65,84 Z" fill="url(#leafGold)" />
-              <path d="M 116,56 C 140,62 156,82 136,96 C 122,82 116,68 116,56 Z" fill="url(#leafGold)" />
-            </g>
-
-            <g opacity="0.88">
-              <path d="M -8,325 Q 52,368 108,425" fill="none" stroke="url(#leafGold)" strokeWidth="2.2" />
-              <path d="M 24,352 C 48,334 72,344 68,366 C 50,368 34,362 24,352 Z" fill="url(#leafGold)" />
-              <path d="M 60,382 C 86,368 106,382 98,402 C 80,402 68,394 60,382 Z" fill="url(#leafGold)" />
-              <path d="M 36,364 C 24,388 38,408 58,400 C 54,384 46,372 36,364 Z" fill="url(#leafGold)" />
-            </g>
-
-            <g opacity="0.9">
-              <path d="M 1450,15 Q 1365,58 1280,104" fill="none" stroke="url(#leafGold)" strokeWidth="2.4" />
-              <path d="M 1390,46 C 1384,18 1358,8 1344,28 C 1358,44 1374,50 1390,46 Z" fill="url(#leafGold)" />
-              <path d="M 1342,72 C 1336,44 1310,36 1296,56 C 1310,72 1326,76 1342,72 Z" fill="url(#leafGold)" />
-              <path d="M 1372,56 C 1396,68 1404,94 1382,102 C 1370,86 1368,70 1372,56 Z" fill="url(#leafGold)" />
-              <path d="M 1324,82 C 1346,94 1352,118 1332,126 C 1320,110 1318,96 1324,82 Z" fill="url(#leafGold)" />
-            </g>
-          </svg>
-
           <div className="container rate-inner">
             <div className="rate-copy">
               <p className="rate-kicker">CALCULATE YOUR</p>
               <h2 className="rate-title">SILVER PRICE</h2>
               <p className="rate-sub">@ Today’s Online Rate</p>
-              <div className="rate-ornament">
-                <span />
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
-                </svg>
-                <span />
-              </div>
             </div>
 
             <div className="rate-badge">
-              <span>Get Instant</span>
-              <strong>Rates</strong>
-              <svg width="112" height="14" viewBox="0 0 112 14" fill="none">
-                <path d="M4 11C34 3 76 2 108 7" stroke="#c89e3a" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
+              <span>Estimate Value</span>
+              <strong>Now →</strong>
             </div>
           </div>
         </Link>
