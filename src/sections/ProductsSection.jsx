@@ -1,11 +1,9 @@
-import { ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import buyJewelleryImg from '../assets/images/what-we-buy-jewellery.jpg';
 import buyCoinsBarsImg from '../assets/images/what-we-buy-coins-bars.jpg';
 import buyUtensilsImg from '../assets/images/what-we-buy-utensils.jpg';
 import buyScrapImg from '../assets/images/what-we-buy-scrap.jpg';
 
-const buyCards = [
+const categories = [
   {
     id: 'jewellery',
     title: 'Silver Jewellery',
@@ -34,8 +32,8 @@ const buyCards = [
 
 export default function ProductsSection() {
   return (
-    <section className="section reference-buy" id="what-we-buy">
-      <div className="reference-buy__curves" aria-hidden="true">
+    <section className="section buy-section" id="what-we-buy">
+      <div className="buy-section__curves" aria-hidden="true">
         <svg viewBox="0 0 1440 240" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="buyGoldRibbonL" x1="0%" y1="100%" x2="100%" y2="0%">
@@ -56,21 +54,23 @@ export default function ProductsSection() {
         </svg>
       </div>
 
-      <div className="container reference-buy__inner">
-        <div className="reference-buy__header">
-          <span className="reference-buy__eyebrow">What we buy</span>
+      <div className="container buy-section__inner">
+        <div className="buy-section__header">
+          <span className="buy-section__eyebrow">What we buy</span>
           <h2 className="section__title">We buy all kinds of silver</h2>
-          <p className="section__subtitle">From heirloom jewellery to broken silver, every item is tested and valued transparently.</p>
-          <span className="reference-buy__divider" aria-hidden="true" />
+          <p className="section__subtitle">
+            From heirloom jewellery to broken silver, every item is tested and valued transparently.
+          </p>
+          <span className="buy-section__divider" aria-hidden="true" />
         </div>
 
-        <div className="reference-services">
-          {buyCards.map((item) => (
-            <article className="reference-service" key={item.id}>
-              <div className="reference-service__media">
+        <div className="buy-grid">
+          {categories.map((item) => (
+            <article className="buy-card" key={item.id}>
+              <div className="buy-card__media">
                 <img src={item.image} alt={item.title} loading="lazy" />
               </div>
-              <div className="reference-service__body">
+              <div className="buy-card__body">
                 <h3>{item.title}</h3>
                 <p>{item.summary}</p>
               </div>

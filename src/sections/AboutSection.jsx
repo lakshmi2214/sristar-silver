@@ -21,10 +21,10 @@ const aboutValues = [
 
 export default function AboutSection() {
   return (
-    <section className="section reference-about">
-      <div className="container reference-about__grid">
-        <div className="reference-about__media">
-          <div className="reference-about__photo">
+    <section className="section about-section">
+      <div className="container about-section__grid">
+        <div className="about-section__media">
+          <div className="about-section__photo">
             <img
               src="https://www.sristarsilver.com/assets/Sristar%20Silver%20Shop%20Image.png"
               onError={(e) => {
@@ -34,8 +34,8 @@ export default function AboutSection() {
               alt="SriStar Silver shop"
               loading="lazy"
             />
-            <div className="reference-about__badge">
-              <span className="reference-about__badge-icon" aria-hidden="true">
+            <div className="about-section__badge">
+              <span className="about-section__badge-icon" aria-hidden="true">
                 <ShieldCheck size={18} />
               </span>
               <div>
@@ -46,14 +46,17 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="reference-about__content">
+        <div className="about-section__content">
           <span className="eyebrow">About SriStar Silver</span>
           <h2 className="section__title">Your silver deserves care, clarity, and a fair value.</h2>
-          <p className="section__subtitle">We understand the cultural and family value silver holds. Our team combines respectful service with modern XRF testing and clear, market-linked pricing.</p>
-          <ul className="reference-about__values">
+          <p className="section__subtitle">
+            We understand the cultural and family value silver holds. Our team combines respectful
+            service with modern XRF testing and clear, market-linked pricing.
+          </p>
+          <ul className="about-section__values">
             {aboutValues.map((value) => (
               <li key={value.title}>
-                <span className="reference-about__value-icon" aria-hidden="true">
+                <span className="about-section__value-icon" aria-hidden="true">
                   <BadgeCheck size={18} />
                 </span>
                 <span>

@@ -7,9 +7,6 @@ import './Footer.css';
 const menuLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
-  { to: '/what-we-buy', label: 'What We Buy' },
-  { to: '/process', label: 'Our Process' },
-  { to: '/silver-rate', label: "Today's Rate" },
   { to: '/why-choose-us', label: 'Why Choose Us' },
   { to: '/branches', label: 'Branches' },
   { to: '/contact', label: 'Contact' },
@@ -20,18 +17,18 @@ const mapEmbedSrc =
 
 export default function Footer() {
   return (
-    <footer className="footer-simple">
-      <div className="container footer-simple__inner">
-        <div className="footer-simple__brand">
-          <Link to="/" className="footer__brand-name" aria-label="SriStar Silver home">
+    <footer className="site-footer">
+      <div className="container site-footer__inner">
+        <div className="site-footer__brand">
+          <Link to="/" className="site-footer__brand-link" aria-label="SriStar Silver home">
             <img src={logoImg} alt="SriStar Silver logo" />
-            <span className="footer__brand-text">
+            <span className="site-footer__brand-text">
               <strong>SRISTAR</strong>
               <span>SILVER</span>
             </span>
           </Link>
 
-          <p className="footer-simple__address-text">
+          <p className="site-footer__address">
             <strong>Corp. Off:</strong> 280/1, Anniamma Arcade,
             <br />
             Sampige Road, 18th Cross Rd, Malleshwaram,
@@ -39,15 +36,15 @@ export default function Footer() {
             Bengaluru, Karnataka 560003
           </p>
 
-          <p className="footer-simple__contact-line">
+          <p className="site-footer__contact">
             <strong>Contact:</strong>{' '}
             <a href={siteConfig.phoneHref}>6366333444</a>
           </p>
         </div>
 
-        <div className="footer-simple__menu">
+        <div className="site-footer__menu">
           <h3>MENU</h3>
-          <nav className="footer-simple__links" aria-label="Footer navigation">
+          <nav className="site-footer__links" aria-label="Footer navigation">
             {menuLinks.map((item) => (
               <Link key={item.to} to={item.to}>
                 {item.label}
@@ -56,9 +53,9 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="footer-simple__socials">
+        <div className="site-footer__socials">
           <h3>SOCIALS</h3>
-          <div className="footer-simple__social-list" aria-label="Social media">
+          <div className="site-footer__social-list" aria-label="Social media">
             <a href="#facebook" aria-label="Facebook">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z" />
@@ -84,12 +81,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-simple__map">
+        <div className="site-footer__map">
           <a
             href={siteConfig.headOfficeMapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="footer-simple__map-btn"
+            className="site-footer__map-btn"
           >
             <span>Open in Maps</span>
             <ExternalLink size={13} aria-hidden="true" />
@@ -103,7 +100,7 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-simple__bottom">
+      <div className="site-footer__bottom">
         © {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.
       </div>
     </footer>

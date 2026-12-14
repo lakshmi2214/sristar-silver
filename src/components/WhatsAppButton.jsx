@@ -3,12 +3,12 @@ import './WhatsAppButton.css';
 
 export default function WhatsAppButton() {
   return (
-    <div className="floating-actions" aria-label="Quick Contact Actions">
+    <div className="whatsapp-float">
       <a
         href={siteConfig.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="floating-actions__btn floating-actions__btn--whatsapp"
+        className="whatsapp-float__btn"
         aria-label="Chat on WhatsApp with SriStar Silver"
       >
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

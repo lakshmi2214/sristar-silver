@@ -5,8 +5,8 @@ import heroSilverBowlImg from '../assets/images/hero-silver-bowl.jpg';
 
 export default function HeroSection() {
   return (
-    <section className="reference-hero">
-      <div className="reference-hero__arc" aria-hidden="true">
+    <section className="hero">
+      <div className="hero__arc" aria-hidden="true">
         <svg viewBox="0 0 260 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="heroArcMesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -22,30 +22,35 @@ export default function HeroSection() {
           </defs>
           <path d="M 0,0 L 222,0 Q 28,245 232,500 L 0,500 Z" fill="rgba(4, 7, 13, 0.78)" />
           <path d="M 0,0 L 222,0 Q 28,245 232,500 L 0,500 Z" fill="url(#heroArcMesh)" />
-          <path
-            d="M 222,0 Q 24,245 232,500 Q 34,245 230,0 Z"
-            fill="url(#heroGoldArc)"
-          />
+          <path d="M 222,0 Q 24,245 232,500 Q 34,245 230,0 Z" fill="url(#heroGoldArc)" />
         </svg>
       </div>
 
-      <div className="container reference-hero__layout">
-        <div className="reference-hero__copy">
-          <h1><span>South India’s No. 1</span><strong>Silver Buyer</strong></h1>
+      <div className="container hero__layout">
+        <div className="hero__copy">
+          <h1>
+            <span>South India’s No. 1</span>
+            <strong>Silver Buyer</strong>
+          </h1>
           <p>Fair Price. Honest Evaluation. Instant Payment.</p>
-          <div className="reference-hero__actions">
-            <Link to="/silver-rate" className="btn reference-button--gold"><span>Check Today’s Silver Rate</span><ArrowRight size={17} /></Link>
-            <Link to="/contact" className="btn reference-button--outline"><span>Sell Your Silver Now</span></Link>
+          <div className="hero__actions">
+            <Link to="/silver-rate" className="btn hero-btn--gold">
+              <span>Check Today’s Silver Rate</span>
+              <ArrowRight size={17} />
+            </Link>
+            <Link to="/contact" className="btn hero-btn--outline">
+              <span>Sell Your Silver Now</span>
+            </Link>
           </div>
         </div>
 
-        <div className="reference-hero__visual" aria-label="SriStar Silver coin and silverware">
-          <div className="reference-hero__coin-wrap">
-            <img className="reference-hero__coin" src={logoImg} alt="SriStar Silver gold coin" />
-            <div className="reference-hero__coin-reflection" aria-hidden="true" />
+        <div className="hero__visual">
+          <div className="hero__coin-wrap">
+            <img className="hero__coin" src={logoImg} alt="SriStar Silver gold coin" />
+            <div className="hero__coin-reflection" aria-hidden="true" />
           </div>
           <img
-            className="reference-hero__bowl"
+            className="hero__bowl"
             src={heroSilverBowlImg}
             alt="Ornate antique silver lidded bowl"
           />

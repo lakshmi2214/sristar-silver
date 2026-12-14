@@ -3,14 +3,14 @@ import rateBannerSilverImg from '../assets/images/rate-banner-silver.jpg';
 
 export default function RateBannerSection() {
   return (
-    <section className="reference-rate-banner" aria-label="Calculate your silver price at today's online rate">
-      <Link to="/silver-rate" className="reference-rate-banner__link">
-        <div className="reference-rate-banner__photo-wrap" aria-hidden="true">
+    <section className="rate-banner" aria-label="Calculate your silver price at today's online rate">
+      <Link to="/silver-rate" className="rate-banner__link">
+        <div className="rate-banner__photo-wrap" aria-hidden="true">
           <img src={rateBannerSilverImg} alt="" loading="lazy" />
         </div>
 
         <svg
-          className="reference-rate-banner__decor"
+          className="rate-banner__decor"
           viewBox="0 0 1440 420"
           preserveAspectRatio="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -30,13 +30,8 @@ export default function RateBannerSection() {
             </linearGradient>
           </defs>
 
-          {/* Sweeping gold arc dividing silk left side and silver showcase */}
-          <path
-            d="M 945,0 Q 755,165 670,420 L 678,420 Q 765,168 956,0 Z"
-            fill="url(#bannerArcGold)"
-          />
+          <path d="M 945,0 Q 755,165 670,420 L 678,420 Q 765,168 956,0 Z" fill="url(#bannerArcGold)" />
 
-          {/* Top-left gold botanical sprig */}
           <g opacity="0.9">
             <path d="M -10,125 Q 75,78 195,12" fill="none" stroke="url(#leafGold)" strokeWidth="2.4" />
             <path d="M 38,98 C 32,68 58,46 82,62 C 68,85 52,95 38,98 Z" fill="url(#leafGold)" />
@@ -46,7 +41,6 @@ export default function RateBannerSection() {
             <path d="M 116,56 C 140,62 156,82 136,96 C 122,82 116,68 116,56 Z" fill="url(#leafGold)" />
           </g>
 
-          {/* Bottom-left gold botanical sprig */}
           <g opacity="0.88">
             <path d="M -8,325 Q 52,368 108,425" fill="none" stroke="url(#leafGold)" strokeWidth="2.2" />
             <path d="M 24,352 C 48,334 72,344 68,366 C 50,368 34,362 24,352 Z" fill="url(#leafGold)" />
@@ -54,7 +48,6 @@ export default function RateBannerSection() {
             <path d="M 36,364 C 24,388 38,408 58,400 C 54,384 46,372 36,364 Z" fill="url(#leafGold)" />
           </g>
 
-          {/* Top-right gold botanical sprig */}
           <g opacity="0.9">
             <path d="M 1450,15 Q 1365,58 1280,104" fill="none" stroke="url(#leafGold)" strokeWidth="2.4" />
             <path d="M 1390,46 C 1384,18 1358,8 1344,28 C 1358,44 1374,50 1390,46 Z" fill="url(#leafGold)" />
@@ -64,12 +57,12 @@ export default function RateBannerSection() {
           </g>
         </svg>
 
-        <div className="container reference-rate-banner__inner">
-          <div className="reference-rate-banner__copy">
-            <p className="reference-rate-banner__kicker">CALCULATE YOUR</p>
-            <h2 className="reference-rate-banner__title">SILVER PRICE</h2>
-            <p className="reference-rate-banner__sub">@ Today’s Online Rate</p>
-            <div className="reference-rate-banner__ornament" aria-hidden="true">
+        <div className="container rate-banner__inner">
+          <div className="rate-banner__copy">
+            <p className="rate-banner__kicker">CALCULATE YOUR</p>
+            <h2 className="rate-banner__title">SILVER PRICE</h2>
+            <p className="rate-banner__sub">@ Today’s Online Rate</p>
+            <div className="rate-banner__ornament" aria-hidden="true">
               <span />
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
@@ -78,7 +71,7 @@ export default function RateBannerSection() {
             </div>
           </div>
 
-          <div className="reference-rate-banner__badge">
+          <div className="rate-banner__badge">
             <span>Get Instant</span>
             <strong>Rates</strong>
             <svg width="112" height="14" viewBox="0 0 112 14" fill="none" aria-hidden="true">

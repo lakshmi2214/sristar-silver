@@ -1,5 +1,4 @@
-/* 1. Dark Navy & Gold Hero Section */
-.reference-hero {
+.hero {
   position: relative;
   display: flex;
   align-items: center;
@@ -12,7 +11,7 @@
     #070b14;
 }
 
-.reference-hero::after {
+.hero::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
@@ -22,14 +21,14 @@
   z-index: 1;
 }
 
-.reference-hero .container {
+.hero .container {
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 0;
 }
 
-.reference-hero__arc {
+.hero__arc {
   position: absolute;
   top: 0;
   left: 0;
@@ -39,13 +38,13 @@
   pointer-events: none;
 }
 
-.reference-hero__arc svg {
+.hero__arc svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.reference-hero__layout {
+.hero__layout {
   position: relative;
   z-index: 2;
   display: grid;
@@ -54,13 +53,13 @@
   min-height: 495px;
 }
 
-.reference-hero__copy {
+.hero__copy {
   position: relative;
   z-index: 3;
   padding: 56px 24px 68px clamp(72px, 9.5vw, 145px);
 }
 
-.reference-hero__copy h1 {
+.hero__copy h1 {
   margin: 0 0 18px;
   color: #ffffff;
   font-family: var(--font-serif);
@@ -70,17 +69,17 @@
   letter-spacing: -0.01em;
 }
 
-.reference-hero__copy h1 span,
-.reference-hero__copy h1 strong {
+.hero__copy h1 span,
+.hero__copy h1 strong {
   display: block;
 }
 
-.reference-hero__copy h1 span {
+.hero__copy h1 span {
   color: #ffffff;
   font-weight: 700;
 }
 
-.reference-hero__copy h1 strong {
+.hero__copy h1 strong {
   font-weight: 700;
   background: linear-gradient(90deg, #f5e29e 0%, #e0bb53 55%, #d4af37 100%);
   -webkit-background-clip: text;
@@ -88,7 +87,7 @@
   -webkit-text-fill-color: transparent;
 }
 
-.reference-hero__copy > p {
+.hero__copy > p {
   margin: 0 0 30px;
   color: rgba(255, 255, 255, 0.92);
   font-size: 1.03rem;
@@ -96,14 +95,14 @@
   line-height: 1.5;
 }
 
-.reference-hero__actions {
+.hero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 0;
 }
 
-.reference-hero__actions .btn {
+.hero__actions .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -116,38 +115,38 @@
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.reference-hero__actions .btn:hover {
+.hero__actions .btn:hover {
   transform: translateY(-2px);
 }
 
-.reference-button--gold {
+.hero-btn--gold {
   color: #16181d;
   background: linear-gradient(135deg, #f3df9b 0%, #e1bd5a 100%);
 }
 
-.reference-button--gold:hover {
+.hero-btn--gold:hover {
   box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
 }
 
-.reference-button--outline {
+.hero-btn--outline {
   color: #ffffff;
   border: 1.5px solid rgba(255, 255, 255, 0.85);
   background: transparent;
   font-weight: 500;
 }
 
-.reference-button--outline:hover {
+.hero-btn--outline:hover {
   background: rgba(255, 255, 255, 0.08);
 }
 
-.reference-hero__visual {
+.hero__visual {
   position: relative;
   z-index: 2;
   height: 495px;
   width: 100%;
 }
 
-.reference-hero__coin-wrap {
+.hero__coin-wrap {
   position: absolute;
   top: 50%;
   right: clamp(220px, 19.5vw, 275px);
@@ -156,7 +155,7 @@
   z-index: 3;
 }
 
-.reference-hero__coin {
+.hero__coin {
   display: block;
   width: 100%;
   height: auto;
@@ -165,12 +164,12 @@
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-.reference-hero__coin-wrap:hover .reference-hero__coin {
+.hero__coin-wrap:hover .hero__coin {
   transform: translateY(-4px) rotate(-1deg);
   filter: drop-shadow(0 22px 34px rgba(212, 175, 55, 0.32));
 }
 
-.reference-hero__coin-reflection {
+.hero__coin-reflection {
   position: absolute;
   left: 12%;
   right: 12%;
@@ -182,7 +181,7 @@
   pointer-events: none;
 }
 
-.reference-hero__bowl {
+.hero__bowl {
   position: absolute;
   right: clamp(-175px, -12.5vw, -140px);
   bottom: -14px;
@@ -198,24 +197,24 @@
   transition: transform 0.35s ease;
 }
 
-/* 2. Trust Cards Section */
-.reference-trust {
+/* Trust highlights */
+.trust-strip {
   padding: 52px 0;
   background: linear-gradient(135deg, #f3f5f8 0%, #f8f9fb 52%, #f1f4f7 100%);
   border-bottom: 1px solid #e6eaf0;
 }
 
-.reference-trust .container {
+.trust-strip .container {
   max-width: 1120px;
 }
 
-.reference-trust__grid {
+.trust-strip__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 26px;
 }
 
-.reference-trust__item {
+.trust-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -228,14 +227,14 @@
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.reference-trust__item--featured,
-.reference-trust__item:hover {
+.trust-card--featured,
+.trust-card:hover {
   border-color: #d4b049;
   box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
 
-.reference-icon {
+.trust-card__icon {
   display: grid;
   place-items: center;
   width: 52px;
@@ -244,7 +243,7 @@
   color: #c9a646;
 }
 
-.reference-trust__item h2 {
+.trust-card h2 {
   font-family: var(--font-serif);
   font-size: 1.45rem;
   font-weight: 700;
@@ -253,7 +252,7 @@
   margin: 0 0 10px;
 }
 
-.reference-trust__item p {
+.trust-card p {
   max-width: 265px;
   margin: 0;
   color: #556171;
@@ -261,25 +260,25 @@
   line-height: 1.55;
 }
 
-/* 3. About SriStar Silver Section */
-.reference-about {
+/* About section */
+.about-section {
   position: relative;
   background: radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 45%), #ffffff;
 }
 
-.reference-about__grid {
+.about-section__grid {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
   align-items: center;
   gap: clamp(32px, 5.5vw, 72px);
 }
 
-.reference-about__media {
+.about-section__media {
   position: relative;
   padding: 10px 0 0 10px;
 }
 
-.reference-about__media::before {
+.about-section__media::before {
   content: '';
   position: absolute;
   top: 0;
@@ -292,7 +291,7 @@
   pointer-events: none;
 }
 
-.reference-about__photo {
+.about-section__photo {
   position: relative;
   overflow: hidden;
   min-height: 440px;
@@ -302,7 +301,7 @@
   box-shadow: 0 22px 48px rgba(13, 21, 35, 0.16);
 }
 
-.reference-about__photo img {
+.about-section__photo img {
   display: block;
   width: 100%;
   height: 100%;
@@ -311,11 +310,11 @@
   transition: transform 0.55s var(--ease-out);
 }
 
-.reference-about__photo:hover img {
+.about-section__photo:hover img {
   transform: scale(1.03);
 }
 
-.reference-about__badge {
+.about-section__badge {
   position: absolute;
   left: 16px;
   right: 16px;
@@ -332,7 +331,7 @@
   color: #ffffff;
 }
 
-.reference-about__badge-icon {
+.about-section__badge-icon {
   display: grid;
   place-items: center;
   width: 36px;
@@ -343,47 +342,47 @@
   color: #14181f;
 }
 
-.reference-about__badge strong {
+.about-section__badge strong {
   display: block;
   font-size: 0.84rem;
   font-weight: 700;
   color: #ffffff;
 }
 
-.reference-about__badge span {
+.about-section__badge span {
   display: block;
   font-size: 0.75rem;
   color: #e6cf84;
   margin-top: 2px;
 }
 
-.reference-about__content .eyebrow {
+.about-section__content .eyebrow {
   color: #9f7c1e;
 }
 
-.reference-about__content .eyebrow::before {
+.about-section__content .eyebrow::before {
   background: linear-gradient(90deg, #d4af37, #b38922);
 }
 
-.reference-about .section__title {
+.about-section .section__title {
   color: #131c2b;
   font-size: clamp(1.95rem, 3.2vw, 2.7rem);
   line-height: 1.15;
 }
 
-.reference-about .section__subtitle {
+.about-section .section__subtitle {
   margin-bottom: 22px;
   color: #4f5b6b;
   font-size: 0.98rem;
 }
 
-.reference-about__values {
+.about-section__values {
   display: grid;
   gap: 12px;
   margin: 0 0 26px;
 }
 
-.reference-about__values li {
+.about-section__values li {
   display: flex;
   align-items: flex-start;
   gap: 13px;
@@ -397,14 +396,14 @@
   transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
-.reference-about__values li:hover {
+.about-section__values li:hover {
   background: #ffffff;
   border-color: rgba(212, 175, 55, 0.65);
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
   transform: translateX(3px);
 }
 
-.reference-about__value-icon {
+.about-section__value-icon {
   display: grid;
   place-items: center;
   width: 34px;
@@ -417,7 +416,7 @@
   color: #b58b22;
 }
 
-.reference-about__values strong {
+.about-section__values strong {
   display: block;
   margin-bottom: 2px;
   color: #1a2230;
@@ -425,39 +424,8 @@
   font-weight: 700;
 }
 
-.reference-about__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 24px;
-  border-radius: 999px;
-  background: #0d1526;
-  border: 1px solid #0d1526;
-  color: #ffffff;
-  font-size: 0.88rem;
-  font-weight: 600;
-  box-shadow: 0 8px 20px rgba(13, 21, 38, 0.16);
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.reference-about__cta svg {
-  color: #edd27d;
-  transition: transform 0.2s ease;
-}
-
-.reference-about__cta:hover {
-  background: #16223a;
-  border-color: #d4af37;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(13, 21, 38, 0.22);
-}
-
-.reference-about__cta:hover svg {
-  transform: translateX(3px);
-}
-
-/* 4. What We Buy Section */
-.reference-buy {
+/* What we buy */
+.buy-section {
   position: relative;
   overflow: hidden;
   padding: 72px 0 82px;
@@ -466,7 +434,7 @@
   border-bottom: 1px solid #ede8dc;
 }
 
-.reference-buy__curves {
+.buy-section__curves {
   position: absolute;
   inset: 0 0 auto 0;
   height: 220px;
@@ -474,24 +442,24 @@
   z-index: 0;
 }
 
-.reference-buy__curves svg {
+.buy-section__curves svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.reference-buy__inner {
+.buy-section__inner {
   position: relative;
   z-index: 1;
 }
 
-.reference-buy__header {
+.buy-section__header {
   max-width: 720px;
   margin: 0 auto 42px;
   text-align: center;
 }
 
-.reference-buy__eyebrow {
+.buy-section__eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 14px;
@@ -504,30 +472,30 @@
   text-transform: uppercase;
 }
 
-.reference-buy__eyebrow::before,
-.reference-buy__eyebrow::after {
+.buy-section__eyebrow::before,
+.buy-section__eyebrow::after {
   content: '';
   width: 42px;
   height: 1.5px;
   background: linear-gradient(90deg, transparent, #c9a646);
 }
 
-.reference-buy__eyebrow::after {
+.buy-section__eyebrow::after {
   background: linear-gradient(90deg, #c9a646, transparent);
 }
 
-.reference-buy__header .section__title {
+.buy-section__header .section__title {
   color: #161e2b;
   font-size: clamp(2.05rem, 3.6vw, 2.75rem);
   margin-bottom: 10px;
 }
 
-.reference-buy__header .section__subtitle {
+.buy-section__header .section__subtitle {
   color: #374151;
   font-size: 0.96rem;
 }
 
-.reference-buy__divider {
+.buy-section__divider {
   display: block;
   width: 68px;
   height: 2px;
@@ -535,13 +503,13 @@
   background: linear-gradient(90deg, transparent, #c9a646, transparent);
 }
 
-.reference-services {
+.buy-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
 }
 
-.reference-service {
+.buy-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -552,13 +520,13 @@
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
-.reference-service:hover {
+.buy-card:hover {
   transform: translateY(-4px);
   border-color: #c59b2e;
   box-shadow: 0 16px 34px rgba(17, 24, 39, 0.1);
 }
 
-.reference-service__media {
+.buy-card__media {
   height: 176px;
   padding: 12px 14px 4px;
   background: #ffffff;
@@ -567,18 +535,18 @@
   justify-content: center;
 }
 
-.reference-service__media img {
+.buy-card__media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   transition: transform 0.4s var(--ease-out);
 }
 
-.reference-service:hover .reference-service__media img {
+.buy-card:hover .buy-card__media img {
   transform: scale(1.04);
 }
 
-.reference-service__body {
+.buy-card__body {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -587,7 +555,7 @@
   padding: 8px 20px 26px;
 }
 
-.reference-service h3 {
+.buy-card h3 {
   margin: 4px 0 10px;
   font-family: var(--font-serif);
   font-size: 1.28rem;
@@ -595,7 +563,7 @@
   color: #161e2b;
 }
 
-.reference-service p {
+.buy-card p {
   flex: 1;
   margin: 0 0 18px;
   color: #4b5563;
@@ -603,23 +571,8 @@
   line-height: 1.55;
 }
 
-.reference-service a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #ab8628;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: color 0.2s ease, gap 0.2s ease;
-}
-
-.reference-service a:hover {
-  color: #8c6a16;
-  gap: 9px;
-}
-
-/* 5. Calculate Your Silver Price Banner */
-.reference-rate-banner {
+/* Silver price calculator banner */
+.rate-banner {
   position: relative;
   overflow: hidden;
   background:
@@ -628,14 +581,14 @@
   border-bottom: 1px solid #e7e2d6;
 }
 
-.reference-rate-banner__link {
+.rate-banner__link {
   position: relative;
   display: block;
   min-height: 390px;
   color: inherit;
 }
 
-.reference-rate-banner__photo-wrap {
+.rate-banner__photo-wrap {
   position: absolute;
   top: 0;
   right: 0;
@@ -647,7 +600,7 @@
   mask-image: linear-gradient(95deg, transparent 0%, transparent 11%, rgba(0, 0, 0, 0.65) 20%, #000 30%);
 }
 
-.reference-rate-banner__photo-wrap img {
+.rate-banner__photo-wrap img {
   display: block;
   width: 100%;
   height: 100%;
@@ -656,11 +609,11 @@
   transition: transform 0.6s var(--ease-out);
 }
 
-.reference-rate-banner__link:hover .reference-rate-banner__photo-wrap img {
+.rate-banner__link:hover .rate-banner__photo-wrap img {
   transform: scale(1.025);
 }
 
-.reference-rate-banner__decor {
+.rate-banner__decor {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -669,7 +622,7 @@
   pointer-events: none;
 }
 
-.reference-rate-banner__inner {
+.rate-banner__inner {
   position: relative;
   z-index: 3;
   display: flex;
@@ -680,12 +633,12 @@
   padding: 46px clamp(24px, 4.5vw, 72px);
 }
 
-.reference-rate-banner__copy {
+.rate-banner__copy {
   width: min(46%, 540px);
   text-align: center;
 }
 
-.reference-rate-banner__kicker {
+.rate-banner__kicker {
   margin: 0 0 4px;
   color: #0d182d;
   font-family: var(--font-serif);
@@ -695,7 +648,7 @@
   line-height: 1.15;
 }
 
-.reference-rate-banner__title {
+.rate-banner__title {
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(2.05rem, 3.85vw, 3.35rem);
@@ -708,7 +661,7 @@
   -webkit-text-fill-color: transparent;
 }
 
-.reference-rate-banner__sub {
+.rate-banner__sub {
   margin: 10px 0 0;
   color: #111d32;
   font-family: var(--font-serif);
@@ -717,7 +670,7 @@
   line-height: 1.3;
 }
 
-.reference-rate-banner__ornament {
+.rate-banner__ornament {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -726,17 +679,17 @@
   color: #c69d3b;
 }
 
-.reference-rate-banner__ornament span {
+.rate-banner__ornament span {
   width: 78px;
   height: 1.5px;
   background: linear-gradient(90deg, transparent, #c69d3b);
 }
 
-.reference-rate-banner__ornament span:last-child {
+.rate-banner__ornament span:last-child {
   background: linear-gradient(90deg, #c69d3b, transparent);
 }
 
-.reference-rate-banner__badge {
+.rate-banner__badge {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -747,58 +700,57 @@
   font-style: italic;
 }
 
-.reference-rate-banner__badge span,
-.reference-rate-banner__badge strong {
+.rate-banner__badge span,
+.rate-banner__badge strong {
   font-size: clamp(1.25rem, 2vw, 1.7rem);
   font-weight: 600;
   line-height: 1.18;
 }
 
-.reference-rate-banner__badge svg {
+.rate-banner__badge svg {
   margin-top: 4px;
 }
 
-/* 6. Responsive Breakpoints */
 @media (max-width: 980px) {
-  .reference-services {
+  .buy-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .reference-about__photo,
-  .reference-about__photo img {
+  .about-section__photo,
+  .about-section__photo img {
     min-height: 350px;
   }
 }
 
 @media (max-width: 960px) {
-  .reference-hero {
+  .hero {
     min-height: auto;
   }
 
-  .reference-hero__layout {
+  .hero__layout {
     grid-template-columns: 1fr;
     min-height: auto;
   }
 
-  .reference-hero__arc {
+  .hero__arc {
     display: none;
   }
 
-  .reference-hero__copy {
+  .hero__copy {
     padding: 48px 24px 20px;
     text-align: center;
   }
 
-  .reference-hero__actions {
+  .hero__actions {
     justify-content: center;
   }
 
-  .reference-hero__visual {
+  .hero__visual {
     height: 340px;
     overflow: hidden;
   }
 
-  .reference-hero__coin-wrap {
+  .hero__coin-wrap {
     right: auto;
     left: 50%;
     top: 46%;
@@ -806,49 +758,49 @@
     transform: translate(-72%, -50%);
   }
 
-  .reference-hero__bowl {
+  .hero__bowl {
     right: -60px;
     bottom: -10px;
     height: 295px;
   }
 
-  .reference-rate-banner__link,
-  .reference-rate-banner__inner {
+  .rate-banner__link,
+  .rate-banner__inner {
     min-height: 320px;
   }
 
-  .reference-rate-banner__copy {
+  .rate-banner__copy {
     width: min(54%, 440px);
   }
 
-  .reference-rate-banner__badge {
+  .rate-banner__badge {
     display: none;
   }
 }
 
 @media (max-width: 720px) {
-  .reference-about__grid {
+  .about-section__grid {
     grid-template-columns: 1fr;
   }
 
-  .reference-trust {
+  .trust-strip {
     padding: 38px 0;
   }
 
-  .reference-trust__grid {
+  .trust-strip__grid {
     grid-template-columns: 1fr;
     gap: 18px;
   }
 }
 
 @media (max-width: 680px) {
-  .reference-rate-banner__link {
+  .rate-banner__link {
     display: flex;
     flex-direction: column;
     min-height: auto;
   }
 
-  .reference-rate-banner__inner {
+  .rate-banner__inner {
     order: 1;
     flex-direction: column;
     min-height: auto;
@@ -856,15 +808,15 @@
     gap: 16px;
   }
 
-  .reference-rate-banner__copy {
+  .rate-banner__copy {
     width: 100%;
   }
 
-  .reference-rate-banner__decor {
+  .rate-banner__decor {
     display: none;
   }
 
-  .reference-rate-banner__photo-wrap {
+  .rate-banner__photo-wrap {
     position: relative;
     width: 100%;
     height: 220px;
@@ -873,48 +825,48 @@
     mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
   }
 
-  .reference-rate-banner__badge {
+  .rate-banner__badge {
     display: flex;
     padding-right: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .reference-hero__copy {
+  .hero__copy {
     padding: 40px 16px 16px;
   }
 
-  .reference-hero__copy h1 {
+  .hero__copy h1 {
     font-size: 2.15rem;
   }
 
-  .reference-hero__actions {
+  .hero__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .reference-hero__actions .btn {
+  .hero__actions .btn {
     width: 100%;
     justify-content: center;
   }
 
-  .reference-hero__visual {
+  .hero__visual {
     height: 290px;
   }
 
-  .reference-hero__coin-wrap {
+  .hero__coin-wrap {
     width: 185px;
     transform: translate(-70%, -50%);
   }
 
-  .reference-hero__bowl {
+  .hero__bowl {
     right: -55px;
     height: 250px;
   }
 }
 
 @media (max-width: 520px) {
-  .reference-services {
+  .buy-grid {
     grid-template-columns: 1fr;
   }
 }

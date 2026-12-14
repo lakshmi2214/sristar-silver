@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { submitEnquiry } from '../services/api';
 import logoImg from '../assets/images/sristar-silver-logo.png';
 import './OnLoadPopup.css';
 
@@ -11,20 +12,17 @@ const initialForm = {
 
 export default function OnLoadPopup() {
   const [open, setOpen] = useState(false);
-  const [spinner, setSpinner] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState(initialForm);
-  const [status, setStatus] = useState(null); // { type: 'success' | 'error', title: string, text: string }
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setOpen(true);
-    }, 5000);
-
+    const timer = window.setTimeout(() => setOpen(true), 5000);
     return () => window.clearTimeout(timer);
   }, []);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  const handleChange = (e) => {
+    const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
@@ -33,44 +31,30 @@ export default function OnLoadPopup() {
     setStatus(null);
   };
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    setSpinner(true);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
     setStatus(null);
 
     try {
-      const backendHost = import.meta.env.VITE_BACKEND_HOST || '';
-      const response = await fetch(`${backendHost}/purity/v1/leads/contactus/submit`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      await submitEnquiry(formData);
+      setStatus({
+        type: 'success',
+        title: 'Query Submitted',
+        text: 'Team will get back to you shortly.',
       });
-
-      if (response.ok) {
-        setStatus({
-          type: 'success',
-          title: 'Query Submitted',
-          text: 'Team will get back to you shortly.',
-        });
-        setFormData(initialForm);
-      } else {
-        setStatus({
-          type: 'error',
-          title: 'Failed!',
-          text: 'Please check your details and try again.',
-        });
-      }
-    } catch (error) {
-      console.error('Error submitting form data:', error);
+      setFormData(initialForm);
+    } catch (err) {
+      const isNetworkError = err?.name === 'TypeError';
       setStatus({
         type: 'error',
-        title: 'Network Error',
-        text: 'Please try again later.',
+        title: isNetworkError ? 'Network Error' : 'Failed!',
+        text: isNetworkError
+          ? 'Please try again later.'
+          : 'Please check your details and try again.',
       });
     } finally {
-      setSpinner(false);
+      setSubmitting(false);
     }
   };
 
@@ -175,8 +159,8 @@ export default function OnLoadPopup() {
                 </div>
               )}
 
-              <button className="enquiry-popup__submit" type="submit" disabled={spinner}>
-                {spinner ? 'Submitting…' : 'Submit'}
+              <button className="enquiry-popup__submit" type="submit" disabled={submitting}>
+                {submitting ? 'Submitting…' : 'Submit'}
               </button>
             </form>
           </>

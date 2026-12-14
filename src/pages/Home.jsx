@@ -9,7 +9,7 @@ import './Home.css';
 
 export default function Home() {
   return (
-    <div className="home-page reference-home">
+    <div className="home-page">
       <HeroSection />
       <TrustSection />
       <AboutSection />
