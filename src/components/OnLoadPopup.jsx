@@ -208,7 +208,6 @@ export default function OnLoadPopup() {
                   <option value="Sell Silver">Sell Silver</option>
                   <option value="Release Pledged Silver">Release Pledged Silver</option>
                   <option value="Re-Pledge Your Silver">Re-Pledge Your Silver</option>
-                  <option value="Rent Silver">Rent Silver</option>
                 </select>
                 {fieldErrors.service_required && (
                   <span id="popup-service-err" className="field-err" role="alert">
