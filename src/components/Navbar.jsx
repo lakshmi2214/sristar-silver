@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
-import { siteConfig } from '../services/api';
+import { Menu, Phone, X } from 'lucide-react';
 import logoImg from '../assets/images/sristar-silver-logo.png';
 import './Navbar.css';
 
@@ -24,81 +23,81 @@ export default function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    function handleScroll() {
+      setScrolled(window.scrollY > 20);
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <div className="container navbar__inner">
-        <Link to="/" className="navbar__brand" aria-label="SriStar Silver Home">
-          <img className="navbar__logo" src={logoImg} alt="" />
-          <span className="navbar__brand-name">SriStar Silver</span>
-        </Link>
+    <header className="site-header">
+      <div className={scrolled ? 'top-nav scrolled' : 'top-nav'}>
+        <div className="nav-container">
+          <Link to="/" className="brand-link" aria-label="SriStar Silver Home">
+            <img className="brand-logo" src={logoImg} alt="SriStar Silver" />
+            <span className="brand-name">SriStar Silver</span>
+          </Link>
 
-        <nav className="navbar__nav" aria-label="Primary Navigation">
-          {navLinks.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) =>
-                `navbar__link ${isActive ? 'navbar__link--active' : ''}`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="navbar__actions">
-          <button
-            type="button"
-            className="navbar__toggle"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <div className="navbar__mobile">
-          <div className="container navbar__mobile-inner">
-            <nav className="navbar__mobile-links" aria-label="Mobile Navigation">
-              {navLinks.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={({ isActive }) =>
-                    `navbar__mobile-link ${isActive ? 'navbar__mobile-link--active' : ''}`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-            <div className="navbar__mobile-cta">
-              <a href={siteConfig.phoneHref} className="btn btn--dark">
-                <Phone size={16} aria-hidden="true" />
-                <span>Call {siteConfig.phoneDisplay}</span>
-              </a>
-              <a
-                href={siteConfig.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--whatsapp"
+          <nav className="nav-links" aria-label="Main navigation">
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
               >
-                <span>Chat on WhatsApp</span>
-              </a>
-            </div>
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="nav-toggle-wrap">
+            <button
+              type="button"
+              className="menu-toggle-btn"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
         </div>
-      )}
-    </div>
+
+        {menuOpen && (
+          <div className="mobile-drawer">
+            <div className="container mobile-drawer-inner">
+              <nav className="mobile-nav-list" aria-label="Mobile navigation">
+                {navLinks.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) => (isActive ? 'mobile-link active' : 'mobile-link')}
+                  >
+                    {item.label}
+                  </NavLink>
+                ))}
+              </nav>
+              <div className="mobile-cta-row">
+                <a href="tel:+916366333444" className="mobile-call-btn">
+                  <Phone size={16} />
+                  <span>Call +91 6366 333 444</span>
+                </a>
+                <a
+                  href="https://wa.me/916366333444?text=Hello%20SriStar%20Silver%2C%20I%20would%20like%20to%20enquire%20about%20selling%20silver."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mobile-wa-btn"
+                >
+                  <span>Chat on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </header>
   );
 }

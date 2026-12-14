@@ -1,116 +1,104 @@
-.ss-header {
+.site-header {
   position: sticky;
   top: 0;
   z-index: 1000;
 }
 
-.navbar {
+.top-nav {
   position: relative;
   z-index: 1;
   background: #ffffff;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
-.navbar--scrolled {
+.top-nav.scrolled {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.11);
 }
 
-.navbar .container {
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 12px clamp(20px, 3.2vw, 44px);
-}
-
-.navbar__inner {
+.nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  min-height: 0;
+  width: 100%;
+  padding: 12px 40px;
 }
 
-.navbar__brand {
+.brand-link {
   display: flex;
   align-items: center;
   gap: 11px;
-  flex: 0 0 auto;
+  flex-shrink: 0;
   color: #4e5d70;
   white-space: nowrap;
   transition: transform 0.2s ease;
 }
 
-.navbar__brand:hover {
+.brand-link:hover {
   transform: translateY(-1px);
 }
 
-.navbar__logo {
+.brand-logo {
   width: 42px;
   height: 42px;
-  flex: 0 0 auto;
+  flex-shrink: 0;
   border-radius: 50%;
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 
-.navbar__brand:hover .navbar__logo {
+.brand-link:hover .brand-logo {
   filter: drop-shadow(0 3px 5px rgba(194, 146, 26, 0.3));
   transform: scale(1.05);
 }
 
-.navbar__brand-name {
+.brand-name {
   color: #293b59;
-  font-size: 1.24rem;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-.navbar__nav {
+.nav-links {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1;
   justify-content: flex-end;
   align-items: center;
-  gap: clamp(18px, 2.2vw, 30px);
+  gap: 28px;
   min-width: 0;
-  margin: 0;
-  padding: 0;
   overflow-x: auto;
-  list-style: none;
   scrollbar-width: none;
 }
 
-.navbar__nav::-webkit-scrollbar {
+.nav-links::-webkit-scrollbar {
   display: none;
 }
 
-.navbar__link {
+.nav-link {
   display: block;
   padding: 6px 0;
   border-bottom: 2px solid transparent;
-  border-radius: 0;
   color: #1e2430;
-  font-size: 0.98rem;
+  font-size: 15.5px;
   font-weight: 600;
   white-space: nowrap;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
-.navbar__link:hover,
-.navbar__link--active {
+.nav-link:hover,
+.nav-link.active {
   color: #0d1526;
   border-bottom-color: #d4af37;
-  background: transparent;
-  box-shadow: none;
   transform: translateY(-1px);
 }
 
-.navbar__actions {
+.nav-toggle-wrap {
   display: none;
   align-items: center;
   gap: 10px;
-  flex: 0 0 auto;
+  flex-shrink: 0;
 }
 
-.navbar__toggle {
+.menu-toggle-btn {
   display: inline-grid;
   place-items: center;
   padding: 7px;
@@ -121,66 +109,97 @@
   cursor: pointer;
 }
 
-.navbar__mobile {
+.mobile-drawer {
   border-top: 1px solid #eceef1;
   padding: 16px 0 22px;
   background: #ffffff;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
 }
 
-.navbar__mobile-inner {
+.mobile-drawer-inner {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.navbar__mobile-links {
+.mobile-nav-list {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
 
-.navbar__mobile-link {
+.mobile-link {
   padding: 10px 12px;
   color: #222222;
   font-weight: 500;
 }
 
-.navbar__mobile-link--active {
+.mobile-link.active {
   border-left: 2px solid #d4af37;
   background: #fbf8ef;
 }
 
-.navbar__mobile-cta {
+.mobile-cta-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
+.mobile-call-btn,
+.mobile-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-call-btn {
+  background: linear-gradient(135deg, #748091 0%, #929eaa 52%, #596575 100%);
+  box-shadow: 0 8px 20px rgba(64, 74, 92, 0.22);
+}
+
+.mobile-wa-btn {
+  background: #1fa855;
+  box-shadow: 0 8px 20px rgba(31, 168, 85, 0.2);
+}
+
+@media (max-width: 1080px) {
+  .nav-container {
+    padding: 12px 24px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+}
+
 @media (max-width: 960px) {
-  .navbar__nav {
+  .nav-links {
     display: none;
   }
 
-  .navbar__actions {
+  .nav-toggle-wrap {
     display: flex;
   }
 }
 
 @media (max-width: 640px) {
-  .navbar .container {
+  .nav-container {
     padding: 10px 16px;
-  }
-
-  .navbar__inner {
     gap: 14px;
   }
 
-  .navbar__brand-name {
-    font-size: 1rem;
+  .brand-name {
+    font-size: 16px;
   }
 
-  .navbar__mobile-cta {
+  .mobile-cta-row {
     grid-template-columns: 1fr;
   }
 }

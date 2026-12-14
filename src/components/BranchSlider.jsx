@@ -125,7 +125,7 @@ function getMapUrl(branch) {
   if (branch.mapLink && branch.mapLink.trim() !== '') {
     return branch.mapLink;
   }
-  const fullQuery = `SriStar Silver - ${branch.name}, ${branch.locality ? `${branch.locality}, ` : ''}${branch.address || ''}`.trim();
+  const fullQuery = `SriStar Silver - ${branch.name}, ${branch.locality}, ${branch.address}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullQuery)}`;
 }
 
@@ -137,71 +137,76 @@ function getSlidesPerView(width) {
 }
 
 export default function BranchSlider() {
-  const [slidesPerView, setSlidesPerView] = useState(() =>
-    typeof window !== 'undefined' ? getSlidesPerView(window.innerWidth) : 4
-  );
+  const [slidesPerView, setSlidesPerView] = useState(() => getSlidesPerView(window.innerWidth));
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   const maxIndex = Math.max(0, branches.length - slidesPerView);
 
   useEffect(() => {
-    const onResize = () => {
-      const next = getSlidesPerView(window.innerWidth);
-      setSlidesPerView(next);
-      setActiveIndex((prev) => Math.min(prev, Math.max(0, branches.length - next)));
-    };
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    function handleResize() {
+      const nextCount = getSlidesPerView(window.innerWidth);
+      setSlidesPerView(nextCount);
+      setActiveIndex((prev) => Math.min(prev, Math.max(0, branches.length - nextCount)));
+    }
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
-    if (paused || maxIndex === 0) return undefined;
-    const timer = window.setInterval(() => {
+    if (paused || maxIndex === 0) return;
+    const timer = setInterval(() => {
       setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
     }, 4000);
-    return () => window.clearInterval(timer);
+    return () => clearInterval(timer);
   }, [paused, maxIndex]);
 
-  const goToPrev = () => setActiveIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  const goToNext = () => setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  function handlePrev() {
+    setActiveIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+  }
+
+  function handleNext() {
+    setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+  }
 
   return (
     <section
-      className="branches-section"
-      aria-label="SriStar Silver Branches"
+      className="branch-sec"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
       <div className="container">
-        <div className="branches-section__header">
-          <span className="branches-section__eyebrow">Our Network</span>
+        <div className="branch-head">
+          <span className="eyebrow-line">Our Network</span>
           <h2>Branches</h2>
-          <span className="branches-section__divider" aria-hidden="true" />
+          <span className="branch-divider" />
         </div>
 
-        <div className="branches-section__stage">
+        <div className="branch-slider">
           <button
             type="button"
-            className="branches-section__nav branches-section__nav--prev"
-            onClick={goToPrev}
+            className="nav-arrow prev"
+            onClick={handlePrev}
             aria-label="Previous branches"
           >
             <ChevronLeft size={20} />
           </button>
 
-          <div className="branches-section__viewport">
+          <div className="slider-viewport">
             <div
-              className="branches-section__track"
+              className="slider-track"
               style={{
-                '--slides-per-view': slidesPerView,
                 transform: `translate3d(-${(activeIndex * 100) / slidesPerView}%, 0, 0)`,
               }}
             >
               {branches.map((branch, idx) => (
-                <div className="branches-section__slide" key={`${branch.name}-${idx}`}>
+                <div
+                  className="branch-slide"
+                  key={branch.name + idx}
+                  style={{ flex: `0 0 ${100 / slidesPerView}%` }}
+                >
                   <article className="branch-card">
-                    <div className="branch-card__photo">
+                    <div className="branch-photo">
                       <img
                         src={branch.img}
                         alt={`${branch.name} - ${branch.locality}`}
@@ -213,12 +218,7 @@ export default function BranchSlider() {
                       />
                     </div>
 
-                    <svg
-                      className="branch-card__curve"
-                      viewBox="0 0 320 250"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
+                    <svg className="branch-curve" viewBox="0 0 320 250" preserveAspectRatio="none">
                       <defs>
                         <linearGradient id={`branchCurveGold-${idx}`} x1="0%" y1="0%" x2="0%" y2="100%">
                           <stop offset="0%" stopColor="#d4b058" stopOpacity="0.95" />
@@ -236,9 +236,9 @@ export default function BranchSlider() {
                       />
                     </svg>
 
-                    <div className="branch-card__content">
-                      <div className="branch-card__top">
-                        <span className="branch-card__pin" aria-hidden="true">
+                    <div className="branch-body">
+                      <div className="branch-details">
+                        <span className="pin-badge">
                           <MapPin size={16} strokeWidth={2.4} />
                         </span>
                         <h3>{branch.name}</h3>
@@ -249,10 +249,10 @@ export default function BranchSlider() {
                         href={getMapUrl(branch)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="branch-card__btn"
+                        className="dir-btn"
                       >
                         <span>Get Directions</span>
-                        <ArrowRight size={14} aria-hidden="true" />
+                        <ArrowRight size={14} />
                       </a>
                     </div>
                   </article>
@@ -263,23 +263,21 @@ export default function BranchSlider() {
 
           <button
             type="button"
-            className="branches-section__nav branches-section__nav--next"
-            onClick={goToNext}
+            className="nav-arrow next"
+            onClick={handleNext}
             aria-label="Next branches"
           >
             <ChevronRight size={20} />
           </button>
         </div>
 
-        <div className="branches-section__dots" role="tablist" aria-label="Branch slides">
+        <div className="slider-dots">
           {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
             <button
               key={idx}
               type="button"
-              role="tab"
-              aria-selected={activeIndex === idx}
-              aria-label={`Show branches starting at item ${idx + 1}`}
-              className={`branches-section__dot ${activeIndex === idx ? 'is-active' : ''}`}
+              aria-label={`Slide ${idx + 1}`}
+              className={activeIndex === idx ? 'slider-dot active' : 'slider-dot'}
               onClick={() => setActiveIndex(idx)}
             />
           ))}

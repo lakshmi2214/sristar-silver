@@ -1,11 +1,11 @@
-.whatsapp-float {
+.wa-floating {
   position: fixed;
   right: 20px;
   bottom: 20px;
   z-index: 850;
 }
 
-.whatsapp-float__btn {
+.wa-link {
   display: grid;
   width: 54px;
   height: 54px;
@@ -17,7 +17,7 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.whatsapp-float__btn:hover {
+.wa-link:hover {
   transform: scale(1.06);
   box-shadow: 0 11px 27px rgba(37, 211, 102, 0.5);
 }

@@ -1,4 +1,4 @@
-.enquiry-popup {
+.popup-overlay {
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -7,14 +7,14 @@
   padding: 20px;
 }
 
-.enquiry-popup__backdrop {
+.popup-dim {
   position: absolute;
   inset: 0;
   background: rgba(7, 11, 20, 0.72);
   backdrop-filter: blur(4px);
 }
 
-.enquiry-popup__panel {
+.popup-card {
   position: relative;
   z-index: 1;
   width: min(100%, 440px);
@@ -24,11 +24,11 @@
   border: 1.5px solid rgba(212, 175, 55, 0.65);
   border-top: 4px solid #e5c358;
   border-radius: 16px;
-  background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 100%);
+  background: #ffffff;
   box-shadow: 0 26px 70px rgba(7, 11, 20, 0.38);
 }
 
-.enquiry-popup__close {
+.popup-close {
   position: absolute;
   top: 14px;
   right: 14px;
@@ -41,16 +41,16 @@
   background: #ffffff;
   color: #334155;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.enquiry-popup__close:hover {
+.popup-close:hover {
   background: #0d1526;
   border-color: #d4af37;
   color: #ffffff;
 }
 
-.enquiry-popup__header {
+.popup-top {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -58,56 +58,56 @@
   margin-bottom: 10px;
 }
 
-.enquiry-popup__logo {
+.popup-logo {
   width: 44px;
   height: 44px;
-  flex: 0 0 auto;
+  flex-shrink: 0;
   border-radius: 50%;
   object-fit: contain;
 }
 
-.enquiry-popup__eyebrow {
+.popup-tag {
   display: block;
   color: #9e7b1e;
-  font-size: 0.72rem;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.enquiry-popup__panel h2 {
+.popup-card h2 {
   margin: 2px 0 0;
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
   color: #131c2b;
   line-height: 1.15;
 }
 
-.enquiry-popup__lead {
+.popup-lead {
   margin: 0 0 18px;
   color: #556171;
-  font-size: 0.88rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
-.enquiry-popup__panel form {
+.popup-card form {
   display: grid;
   gap: 14px;
 }
 
-.enquiry-popup__field {
+.field-box {
   display: grid;
   gap: 6px;
 }
 
-.enquiry-popup__field label {
+.field-box label {
   color: #1e293b;
-  font-size: 0.82rem;
+  font-size: 13px;
   font-weight: 700;
 }
 
-.enquiry-popup__field input,
-.enquiry-popup__field select {
+.field-box input,
+.field-box select {
   width: 100%;
   min-height: 44px;
   padding: 10px 13px;
@@ -115,18 +115,18 @@
   border-radius: 8px;
   background: #ffffff;
   color: #131c2b;
-  font-size: 0.92rem;
+  font-size: 14.5px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.enquiry-popup__field input:focus,
-.enquiry-popup__field select:focus {
+.field-box input:focus,
+.field-box select:focus {
   outline: none;
   border-color: #d4af37;
   box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
 }
 
-.enquiry-popup__submit {
+.popup-btn {
   width: 100%;
   min-height: 46px;
   margin-top: 4px;
@@ -134,26 +134,26 @@
   border-radius: 999px;
   background: linear-gradient(135deg, #162238 0%, #0d1526 100%);
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(13, 21, 38, 0.18);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.enquiry-popup__submit:hover:not(:disabled) {
+.popup-btn:hover:not(:disabled) {
   border-color: #f3df9b;
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(13, 21, 38, 0.24);
 }
 
-.enquiry-popup__submit:disabled {
+.popup-btn:disabled {
   cursor: wait;
   opacity: 0.72;
 }
 
-.enquiry-popup__error {
+.popup-error {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -162,10 +162,10 @@
   background: #fef2f2;
   border: 1px solid #fecaca;
   color: #991b1b;
-  font-size: 0.84rem;
+  font-size: 13.5px;
 }
 
-.enquiry-popup__success {
+.popup-done {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -174,7 +174,7 @@
   gap: 10px;
 }
 
-.enquiry-popup__success-icon {
+.done-icon {
   display: grid;
   place-items: center;
   width: 60px;
@@ -184,25 +184,25 @@
   color: #059669;
 }
 
-.enquiry-popup__success h3 {
+.popup-done h3 {
   margin: 4px 0 0;
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 24px;
   color: #131c2b;
 }
 
-.enquiry-popup__success p {
+.popup-done p {
   margin: 0 0 10px;
   color: #475569;
-  font-size: 0.92rem;
+  font-size: 14.5px;
 }
 
 @media (max-width: 480px) {
-  .enquiry-popup {
+  .popup-overlay {
     padding: 12px;
   }
 
-  .enquiry-popup__panel {
+  .popup-card {
     padding: 24px 18px;
     max-height: calc(100vh - 24px);
   }
